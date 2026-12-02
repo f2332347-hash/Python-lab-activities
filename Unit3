@@ -79,3 +79,138 @@ while True:
     # Invalid Choice
     else:
         print("Invalid choice.")
+#unit5 lab1
+
+class BankAccount:
+    def __init__(self, account_holder, initial_balance=0.0):
+        self.account_holder = account_holder
+        self.balance = initial_balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance += amount
+            print("Deposited: $%.2f" % amount)
+        else:
+            print("Deposit amount must be positive.")
+
+    def withdraw(self, amount):
+        if amount <= 0:
+            print("Withdrawal amount must be positive.")
+        elif amount > self.balance:
+            print("Insufficient funds!")
+        else:
+            self.balance -= amount
+            print("Withdrew: $%.2f" % amount)
+
+    def check_balance(self):
+        print("Account Holder: %s | Current Balance: $%.2f" %
+              (self.account_holder, self.balance))
+
+
+# Example Usage
+account = BankAccount("Alex", 1000.0)
+
+account.check_balance()
+account.deposit(500.0)
+account.withdraw(200.0)
+account.check_balance()
+#unit5 lab2
+
+class Library:
+    def __init__(self, books=None):
+        self.books = books if books is not None else {}
+
+    def display_books(self):
+        if not self.books:
+            print("No books in the library.")
+            return
+
+        print("\n--- Library Books ---")
+        for title, available in self.books.items():
+            if available:
+                status = "Available"
+            else:
+                status = "Borrowed"
+
+            print("- %s: %s" % (title, status))
+
+    def borrow_book(self, title):
+        if title not in self.books:
+            print("'%s' does not exist in the library." % title)
+        elif not self.books[title]:
+            print("Sorry, '%s' is currently borrowed." % title)
+        else:
+            self.books[title] = False
+            print("You have borrowed '%s'." % title)
+
+    def return_book(self, title):
+        if title not in self.books:
+            print("'%s' does not belong to this library." % title)
+        elif self.books[title]:
+            print("'%s' was not borrowed." % title)
+        else:
+            self.books[title] = True
+            print("You have returned '%s'. Thank you!" % title)
+
+
+# Example Usage
+library = Library({
+    "Python Crash Course": True,
+    "Clean Code": True,
+    "The Pragmatic Programmer": True
+})
+
+library.display_books()
+library.borrow_book("Clean Code")
+library.borrow_book("Clean Code")
+library.return_book("Clean Code")
+library.display_books()
+#unit5 lab 3
+import random
+
+while True:
+    print("\n--- Dice Simulator ---")
+    print("1. Roll the Dice")
+    print("2. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        result = random.randint(1, 6)
+        print("You rolled:", result)
+
+    elif choice == "2":
+        print("Thank you for playing!")
+        break
+
+    else:
+        print("Invalid choice. Please try again.")
+unit5 lab4
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("sales.csv")
+
+df["Date"] = pd.to_datetime(df["Date"])
+
+daily_sales = df.groupby(["Date", "Product"])["Sales"].sum().unstack()
+
+daily_sales.plot(kind="line", marker="o")
+plt.title("Daily Retail Sales")
+plt.xlabel("Date")
+plt.ylabel("Sales")
+plt.legend(title="Product")
+plt.grid(True)
+plt.show()
+
+product_sales = df.groupby("Product")["Sales"].sum()
+
+product_sales.plot(kind="bar", color=["blue", "orange"])
+plt.title("Total Sales by Product")
+plt.xlabel("Product")
+plt.ylabel("Total Sales")
+plt.xticks(rotation=0)
+plt.show()
+
+
+
